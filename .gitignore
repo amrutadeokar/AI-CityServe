@@ -3,6 +3,7 @@ venv/
 venv_backup/
 __pycache__/
 *.py[cod]
+*.pyc
 *.log
 
 # Environment variables and secrets
