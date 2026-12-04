@@ -93,7 +93,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./MyComplaints.css";
 
-const API_URL = process.env.REACT_APP_API_URL || "http://127.0.0.1:8000";
+const API_URL = "/api";
 
 function MyComplaints() {
   const [complaints, setComplaints] = useState([]);
