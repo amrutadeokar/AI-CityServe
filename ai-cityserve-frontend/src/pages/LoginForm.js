@@ -148,7 +148,7 @@ function LoginForm() {
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
-    console.log("LOGIN HANDLER TRIGGERED");
+    console.log("LOGIN HANDLER TRIGGERED", { roleSelection, email });
     e.preventDefault();
 
     if (!roleSelection) {
