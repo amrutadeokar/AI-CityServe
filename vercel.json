@@ -1,0 +1,26 @@
+{
+  "services": {
+    "frontend": {
+      "root": "ai-cityserve-frontend"
+    },
+    "backend": {
+      "root": ".",
+      "entrypoint": "app.main:app",
+      "framework": "fastapi"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
+}

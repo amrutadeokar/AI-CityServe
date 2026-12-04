@@ -4,7 +4,9 @@ import "./ChatBot.css";
 
 const API_URL = process.env.REACT_APP_API_URL || "http://127.0.0.1:8000";
 
-const WS_URL = API_URL.replace(/^https/, "wss").replace(/^http/, "ws");
+const WS_URL = API_URL.startsWith("http")
+  ? API_URL.replace(/^https/, "wss").replace(/^http/, "ws")
+  : `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}${API_URL}`;
 
 function ChatBot({ onClose }) {
   const [messages, setMessages] = useState([

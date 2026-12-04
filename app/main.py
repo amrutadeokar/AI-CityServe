@@ -129,13 +129,13 @@ app.add_middleware(
 
 UPLOAD_DIR = os.path.join(PROJECT_ROOT, "images")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
-app.mount("/images", StaticFiles(directory=UPLOAD_DIR), name="images")
+app.mount("/api/images", StaticFiles(directory=UPLOAD_DIR), name="images")
 
-app.include_router(auth.router, prefix="/auth")
-app.include_router(complaints.router, prefix="/complaints")
-app.include_router(feedback.router, prefix="/feedback")
+app.include_router(auth.router, prefix="/api/auth")
+app.include_router(complaints.router, prefix="/api/complaints")
+app.include_router(feedback.router, prefix="/api/feedback")
 
-@app.get("/")
+@app.get("/api/")
 def root():
     return {"message": "Welcome to AI CityServe API"}
 
