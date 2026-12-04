@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException, WebSocket
 from app.routes.auth import get_current_user
-from app.database import complaints_collection
+from app.database import complaints_collection, images_fs
 from bson import ObjectId
 import os
 from dotenv import load_dotenv
@@ -16,9 +16,6 @@ from app.main import predict_priority_safe, final_predict_department
 
 router = APIRouter()
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-UPLOAD_FOLDER = os.path.join(PROJECT_ROOT, "images")
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 load_dotenv()
 SECRET_KEY = os.getenv("SECRET_KEY")
@@ -48,12 +45,18 @@ async def create_complaint(
     department = final_predict_department(description)
     predicted_priority = predict_priority_safe(description, department)
 
-    ext = image.filename.split(".")[-1]
-    filename = f"{uuid.uuid4().hex}.{ext}"
-    path = os.path.join(UPLOAD_FOLDER, filename)
+    filename = None
 
-    with open(path, "wb") as f:
-        f.write(await image.read())
+    if image and image.filename:
+        image_data = await image.read()
+
+        if image_data:
+            file_id = images_fs.put(
+                image_data,
+                filename=image.filename,
+                contentType=image.content_type or "application/octet-stream"
+            )
+            filename = str(file_id)
 
     complaints_collection.insert_one({
         "department": department,

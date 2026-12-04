@@ -111,9 +111,12 @@ def final_predict_department(description: str) -> str:
 # -----------------------------
 # FastAPI App
 # -----------------------------
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import StreamingResponse
+from bson import ObjectId
+from gridfs.errors import NoFile
+from app.database import images_fs
 
 from app.routes import auth, complaints, feedback
 
@@ -127,9 +130,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-UPLOAD_DIR = os.path.join(PROJECT_ROOT, "images")
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-app.mount("/api/images", StaticFiles(directory=UPLOAD_DIR), name="images")
+@app.get("/api/images/{image_id}")
+def get_complaint_image(image_id: str):
+    try:
+        object_id = ObjectId(image_id)
+        image_file = images_fs.get(object_id)
+    except (ValueError, NoFile):
+        raise HTTPException(status_code=404, detail="Image not found")
+
+    return StreamingResponse(
+        image_file,
+        media_type=image_file.content_type or "application/octet-stream"
+    )
 
 app.include_router(auth.router, prefix="/api/auth")
 app.include_router(complaints.router, prefix="/api/complaints")

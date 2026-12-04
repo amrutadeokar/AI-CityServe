@@ -19,3 +19,7 @@ users_collection = db["users"]
 complaints_collection = db["complaints"]
 requests_collection = db["service_requests"]
 feedback_collection = db["feedback"]
+
+from gridfs import GridFS
+
+images_fs = GridFS(db, collection="complaint_images")
