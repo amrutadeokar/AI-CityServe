@@ -216,7 +216,7 @@ function ComplaintForm() {
 
     try {
       const response = await axios.post(
-        `${API_URL}/complaints/create`,
+           "/api/complaints/create",
         formData,
         { headers: { Authorization: `Bearer ${token}` } }
       );
