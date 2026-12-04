@@ -71,14 +71,14 @@
 //           <div className="role-buttons">
 //             <button
 //               className={roleSelection === "user" ? "active" : ""}
-//               onClick={() => setRoleSelection("user")}
+//               onClick={() => { console.log("USER BUTTON CLICKED"); setRoleSelection("user"); }}
 //             >
 //               User
 //             </button>
 
 //             <button
 //               className={roleSelection === "admin" ? "active" : ""}
-//               onClick={() => setRoleSelection("admin")}
+//               onClick={() => { console.log("ADMIN BUTTON CLICKED"); setRoleSelection("admin"); }}
 //             >
 //               Admin
 //             </button>
@@ -202,14 +202,14 @@ function LoginForm() {
           <div className="role-buttons">
             <button
               className={roleSelection === "user" ? "active" : ""}
-              onClick={() => setRoleSelection("user")}
+              onClick={() => { console.log("USER BUTTON CLICKED"); setRoleSelection("user"); }}
             >
               User
             </button>
 
             <button
               className={roleSelection === "admin" ? "active" : ""}
-              onClick={() => setRoleSelection("admin")}
+              onClick={() => { console.log("ADMIN BUTTON CLICKED"); setRoleSelection("admin"); }}
             >
               Admin
             </button>
