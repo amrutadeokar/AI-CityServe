@@ -23,7 +23,9 @@
 //       params.append("username", email);
 //       params.append("password", password);
 
-//       const response = await axios.post(
+//       console.log("SENDING LOGIN API REQUEST:", `${API_URL}/auth/login`);
+
+      const response = await axios.post(
 //         "http://127.0.0.1:8000/auth/login",
 //         params,
 //         { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
