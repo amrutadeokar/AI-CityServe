@@ -187,8 +187,11 @@ function LoginForm() {
       }
 
     } catch (err) {
-      alert(err.response?.data?.detail || "Invalid Credentials");
-    }
+  console.error("LOGIN API ERROR:", err);
+  console.error("ERROR MESSAGE:", err.message);
+  console.error("ERROR RESPONSE:", err.response);
+  alert(err.response?.data?.detail || err.message || "Invalid Credentials");
+}
   };
 
   return (
