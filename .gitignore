@@ -1,0 +1,24 @@
+# Python
+venv/
+venv_backup/
+__pycache__/
+*.py[cod]
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# React
+node_modules/
+build/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
