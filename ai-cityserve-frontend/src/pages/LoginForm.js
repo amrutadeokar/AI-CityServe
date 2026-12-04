@@ -163,6 +163,9 @@ function LoginForm() {
       params.append("username", email);
       params.append("password", password);
 
+      console.log("API URL:", API_URL);
+      console.log("SENDING LOGIN API REQUEST:", `${API_URL}/auth/login`);
+
       const response = await axios.post(
         `${API_URL}/auth/login`,
         params,
